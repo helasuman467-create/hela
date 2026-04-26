@@ -1,0 +1,133 @@
+{
+  "project_domain": "Finance & Tax Compliance (Enterprise SaaS)",
+  "theme": "LIGHT (with DARK mode support)",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "vibe": "Authority, Clarity, Truth, Function-First",
+  "colors": {
+    "light": {
+      "background": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "foreground": "#0F172A",
+      "muted": "#F1F5F9",
+      "muted_foreground": "#64748B",
+      "primary": "#000000",
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#E2E8F0",
+      "secondary_foreground": "#0F172A",
+      "accent": "#F1F5F9",
+      "accent_foreground": "#0F172A",
+      "border": "#E2E8F0",
+      "destructive": "#EF4444",
+      "warning": "#F59E0B",
+      "success": "#10B981"
+    },
+    "dark": {
+      "background": "#050505",
+      "surface": "#0A0A0A",
+      "foreground": "#F8FAFC",
+      "muted": "#1E293B",
+      "muted_foreground": "#94A3B8",
+      "primary": "#FFFFFF",
+      "primary_foreground": "#000000",
+      "secondary": "#1E293B",
+      "secondary_foreground": "#F8FAFC",
+      "accent": "#1E293B",
+      "accent_foreground": "#F8FAFC",
+      "border": "#1E293B",
+      "destructive": "#F87171",
+      "warning": "#FBBF24",
+      "success": "#34D399"
+    },
+    "rules": [
+      "No full-screen gradients. Use solid colors or very subtle noise textures.",
+      "Color is used strictly for function (Red = Mismatch, Yellow = Risk, Green = Matched).",
+      "Ensure text meets APCA/WCAG AA contrast standards.",
+      "Hover states must be explicitly defined (e.g., hover:bg-slate-100 dark:hover:bg-slate-800)."
+    ]
+  },
+  "typography": {
+    "fonts": {
+      "headings": "Chivo, sans-serif",
+      "body": "Karla, sans-serif",
+      "mono": "IBM Plex Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl font-black tracking-tight leading-none",
+      "h2": "text-2xl sm:text-3xl font-bold tracking-tight",
+      "h3": "text-xl sm:text-2xl font-bold tracking-tight",
+      "h4": "text-lg sm:text-xl font-semibold",
+      "body": "text-sm sm:text-base leading-relaxed",
+      "small": "text-xs sm:text-sm text-muted-foreground",
+      "overline": "text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground"
+    },
+    "rules": [
+      "Use 'IBM Plex Mono' for all financial figures, invoice numbers, and tabular data to ensure alignment.",
+      "Headlines must use tracking-tight.",
+      "Never use Inter for headings."
+    ]
+  },
+  "layout_and_spacing": {
+    "system": "Tailwind Scale (p-2, p-4, p-6, p-8)",
+    "grid_strategy": "Control Room Grid (Dense, Data-Heavy)",
+    "patterns": {
+      "dashboard": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4 with gap-4 or gap-6. Widgets should stretch to fill vertical space (h-full).",
+      "split_pane": "Vertical split. Left pane (w-1/3 or w-1/4) for scrollable list of invoices/vendors with lazy loading. Right pane (w-2/3 or w-3/4) for side-by-side reconciliation details.",
+      "tables": "Dense padding (p-2). Virtualized for 10k+ rows. Horizontal scrolling with frozen first/last columns. Right-align numeric columns.",
+      "surfaces": "Flat backgrounds, 1px subtle borders (border-border). No heavy shadows. Hover states add slight lift (-translate-y-1) and subtle shadow."
+    },
+    "navigation": "Solid background header (bg-surface) with hard bottom border (border-b). Visible links on desktop.",
+    "rules": [
+      "Use generous spacing (p-6, p-8) in forms and settings, but dense spacing (p-2, p-4) in data tables and control panels.",
+      "Grid children must be direct children of the grid container.",
+      "Mobile images/charts must not exceed 80vh."
+    ]
+  },
+  "components_and_interactions": {
+    "ui_library": "Shadcn UI",
+    "icons": "Phosphor Icons (@phosphor-icons/react) for a dense, professional tech look.",
+    "charts": "Recharts (Bar, Line, Pie) with accessible color palettes.",
+    "specific_components": {
+      "upload_center": "Large dropzone with dashed border, muted background, and explicit upload progress indicators.",
+      "forms": "Shadcn Input, Select, Form, Checkbox. Do not use native HTML inputs directly.",
+      "dialogs": "Use Shadcn Dialog for quick actions, but prefer Split Pane for complex reconciliation tasks.",
+      "buttons": "Square or slightly rounded (rounded-md). High contrast. Solid black/white for primary actions."
+    },
+    "motion": [
+      "Minimalist animations.",
+      "Hover states on all interactive elements.",
+      "Smooth transition effects for state changes (transition: transform 0.2s ease, opacity 0.2s ease).",
+      "Respect prefers-reduced-motion."
+    ]
+  },
+  "media": {
+    "image_urls": [
+      {
+        "url": "https://images.unsplash.com/photo-1637909336971-9367a156f4c5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTF8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGdlb21ldHJpYyUyMGFyY2hpdGVjdHVyZSUyMHBhdHRlcm4lMjBibGFjayUyMGFuZCUyMHdoaXRlfGVufDB8fHx8MTc3NzIwNDQ0MHww&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract geometric architecture pattern (black and white)",
+        "category": "login_background",
+        "usage": "Use as a full-bleed or split-screen background on the login page to convey structure and enterprise scale."
+      }
+    ],
+    "rules": [
+      "Do not use generic placeholders (like via.placeholder.com).",
+      "For avatars, use initials or generic Phosphor user icons if real images are not available.",
+      "Use text shadow when placing text over the login background image."
+    ]
+  },
+  "testing": {
+    "rules": [
+      "All interactive and key informational elements MUST include a 'data-testid' attribute.",
+      "Use kebab-case and role-based naming (e.g., data-testid='upload-invoice-button', data-testid='mismatch-resolution-split-pane')."
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Install necessary font packages or add Google Fonts links for Chivo, Karla, and IBM Plex Mono.",
+    "Install Phosphor Icons: yarn add @phosphor-icons/react",
+    "Install Recharts for the dashboard KPIs and ITC gauge: yarn add recharts",
+    "Build the UI focusing on a data-dense, 'Control Room' grid layout.",
+    "Implement the Reconciliation Workspace as a vertical Split Pane layout.",
+    "Ensure the data tables use dense padding and handle horizontal overflow elegantly.",
+    "Apply Archetype 4 (Swiss & High Contrast) colors, keeping the UI strictly functional and monochromatic, using colors only to indicate status (Matched, Mismatch, Risk).",
+    "Adhere strictly to the data-testid requirements for automated testing."
+  ]
+}
